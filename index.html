@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b33">
+  <meta name="description" content="2026年8月16日至22日，乐都出发的甘南两车十人家庭电车自驾互动攻略。">
+  <title>甘南全家自驾 | 8.16-8.22</title>
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="route"></i></span>
+      <div>
+        <h1>甘南全家自驾</h1>
+        <p><span class="desktop-date">2026.08.16 13:00 - 08.22 · 两车十人</span><span class="mobile-date">8.16-8.22 · 两车十人</span></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button media-button" id="music-toggle" type="button" title="播放背景音乐" aria-label="播放背景音乐" aria-pressed="false"><i data-lucide="music-2"></i></button>
+      <button class="icon-button" id="readable-mode" type="button" title="切换大字模式" aria-label="切换大字模式" aria-pressed="false"><i data-lucide="a-large-small"></i></button>
+      <button class="icon-button" id="family-screen" type="button" title="打开全家放映" aria-label="打开全家放映"><i data-lucide="presentation"></i></button>
+      <button class="icon-button" id="share-plan" type="button" title="分享家庭方案" aria-label="分享家庭方案"><i data-lucide="share-2"></i></button>
+      <button class="icon-button" id="print-plan" type="button" title="打印行程" aria-label="打印行程"><i data-lucide="printer"></i></button>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="攻略导航">
+    <a href="#route"><i data-lucide="map"></i><span>路线</span></a>
+    <a href="#schedule"><i data-lucide="calendar-days"></i><span>日程</span></a>
+    <a href="#attractions"><i data-lucide="camera"></i><span>景点</span></a>
+    <a href="#charging"><i data-lucide="battery-charging"></i><span>充电</span></a>
+    <a href="#family"><i data-lucide="list-checks"></i><span>清单</span></a>
+  </nav>
+
+  <main>
+    <section class="trip-hero" aria-label="甘南家庭自驾总览">
+      <img src="assets/images/langmusi.jpg" alt="甘南郎木寺山谷实景">
+      <div class="trip-hero-overlay">
+        <span class="hero-kicker">青海乐都出发 · 7天6晚</span>
+        <h2>带全家慢慢走进甘南</h2>
+        <p>拉卜楞寺 · 甘加/桑科二选一 · 尕海湖 · 郎木寺 · 扎尕那</p>
+        <div class="hero-actions">
+          <button type="button" class="hero-primary" data-hero-action="today"><i data-lucide="calendar-check"></i>查看第一天</button>
+          <button type="button" class="hero-secondary" data-hero-action="screen"><i data-lucide="presentation"></i>全家一起看</button>
+        </div>
+      </div>
+      <span class="hero-credit">实景：郎木寺 · NoGhost / CC BY-SA 4.0</span>
+    </section>
+
+    <section class="stay-ribbon" aria-label="每晚住宿安排">
+      <div class="stay-label"><i data-lucide="bed-double"></i><span>住宿</span></div>
+      <ol>
+        <li><span>16日</span><strong>夏河</strong></li>
+        <li><span>17日</span><strong>夏河</strong></li>
+        <li><span>18日</span><strong>郎木寺</strong></li>
+        <li><span>19日</span><strong>迭部</strong></li>
+        <li><span>20日</span><strong>迭部</strong></li>
+        <li><span>21日</span><strong>合作</strong></li>
+        <li><span>22日</span><strong>回家</strong></li>
+      </ol>
+    </section>
+
+    <section class="decision-alert" aria-label="首日决策">
+      <i data-lucide="cloud-rain"></i>
+      <div>
+        <strong>首日可以直达夏河</strong>
+        <span>约283公里；16:30在临夏完成补能与安全判断。强降雨、老人不适或任一车辆不足80%时，改住临夏。</span>
+      </div>
+      <button type="button" class="text-button" data-day="1">看首日</button>
+    </section>
+
+    <section class="trip-overview" aria-label="行程概览">
+      <div><strong>1,136</strong><span>约公里 · 按甘加线</span></div>
+      <div><strong>7天6晚</strong><span>夏河连住2晚</span></div>
+      <div><strong>2辆电车</strong><span>每段先补后走</span></div>
+      <div><strong>10人</strong><span>4大4小2老</span></div>
+    </section>
+
+    <section class="content-section map-section" id="route">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">真实道路总览</span>
+          <h2>乐都往返甘南路线</h2>
+        </div>
+        <div class="segmented" id="map-style" aria-label="地图样式">
+          <button type="button" class="active" data-layer="road"><i data-lucide="map"></i>道路</button>
+          <button type="button" data-layer="satellite"><i data-lucide="satellite"></i>卫星</button>
+        </div>
+      </div>
+
+      <div class="day-filter" id="map-day-filter" aria-label="路线日期筛选"></div>
+      <div class="map-layout">
+        <div class="map-frame">
+          <div id="map" role="application" aria-label="甘南自驾真实道路地图"></div>
+          <div class="map-route-key" aria-label="地图路线说明">
+            <span><i class="solid"></i>正式道路</span>
+            <span><i class="dashed"></i>D2晴天甘加线</span>
+          </div>
+          <div class="map-route-status" id="map-route-status" role="status" aria-live="polite">正在装载真实道路线…</div>
+          <div class="map-legend" id="map-legend"></div>
+        </div>
+        <aside class="route-focus" id="route-focus" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="weather-band" aria-labelledby="weather-title">
+      <div class="section-heading compact">
+        <div>
+          <span class="eyebrow">高原天气</span>
+          <h2 id="weather-title">逐日目的地预报</h2>
+        </div>
+        <button class="icon-text-button" id="refresh-weather" type="button"><i data-lucide="refresh-cw"></i>刷新</button>
+      </div>
+      <div class="weather-strip" id="weather-strip"></div>
+      <p class="data-note" id="weather-note">缓存预报：2026-08-13 · 出发前及每天早晨再次核验</p>
+    </section>
+
+    <section class="content-section" id="schedule">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">7天6晚</span>
+          <h2>逐日执行表</h2>
+        </div>
+        <button class="icon-text-button" id="download-gpx" type="button"><i data-lucide="download"></i>下载GPX</button>
+      </div>
+      <div class="day-tabs" id="day-tabs" role="tablist" aria-label="每日行程"></div>
+      <article class="day-detail" id="day-detail" aria-live="polite"></article>
+    </section>
+
+    <section class="content-section" id="attractions">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">实景照片 · 家庭表决</span>
+          <h2>沿途景点</h2>
+        </div>
+        <div class="vote-summary" id="vote-summary">必去 0 · 可选 0 · 跳过 0</div>
+      </div>
+      <div class="route-decisions" aria-label="热门景点取舍">
+        <article class="route-decision recommended">
+          <span><i data-lucide="circle-check-big"></i>D2按天气二选一</span>
+          <h3>甘加秘境 / 桑科草原</h3>
+          <p>晴朗、无雷雨且全员状态好，走甘加秘境约74公里往返；阴雨、低云或老人疲劳，改走更近的桑科草原。两处不连跑。</p>
+        </article>
+        <article class="route-decision caution">
+          <span><i data-lucide="shield-alert"></i>本次不纳入正式线</span>
+          <h3>洛克之路</h3>
+          <p>景观很强，但长距离山路、碎石路、弱信号与雨季地质风险叠加，不适合两辆电车带老人孩子临时穿越。只建议另做小车队专线。</p>
+        </article>
+        <article class="route-decision optional">
+          <span><i data-lucide="mountain-snow"></i>顺路机动项</span>
+          <h3>阿米贡洪神山</h3>
+          <p>更适合天气通透时远观与牧场体验。本次不设置刚性打卡，只有开放正常、道路干燥且当天提前完成主行程时再考虑。</p>
+        </article>
+        <article class="route-decision future">
+          <span><i data-lucide="route-off"></i>留给下次专线</span>
+          <h3>美仁 / 阿万仓草原</h3>
+          <p>美仁草原方向与本次闭环并不完全顺路；阿万仓在玛曲一带，需要再增加1至2天。此次用桑科或甘加完成草原体验更合理。</p>
+        </article>
+      </div>
+      <div class="attraction-grid" id="attraction-grid"></div>
+    </section>
+
+    <section class="content-section" id="charging">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">两车协同</span>
+          <h2>电车补能台账</h2>
+        </div>
+        <span class="status-pill"><i data-lucide="shield-check"></i>按70%标称续航估算</span>
+      </div>
+
+      <div class="vehicle-range">
+        <label>一号车标称续航<input id="range-a" type="number" inputmode="numeric" min="200" max="1000" step="10" value="500"><span>km</span></label>
+        <div class="range-result" id="range-a-result"></div>
+        <label>二号车标称续航<input id="range-b" type="number" inputmode="numeric" min="200" max="1000" step="10" value="500"><span>km</span></label>
+        <div class="range-result" id="range-b-result"></div>
+      </div>
+
+      <div class="charge-table-wrap">
+        <table class="charge-table">
+          <thead><tr><th>节点</th><th>目标电量</th><th>一号车</th><th>二号车</th><th>下一段</th></tr></thead>
+          <tbody id="charge-table-body"></tbody>
+        </table>
+      </div>
+      <div class="charge-rules">
+        <div><i data-lucide="badge-check"></i><strong>到店先问</strong><span>预订住宿时确认停车位、充电功率、夜间可用性。</span></div>
+        <div><i data-lucide="scan-search"></i><strong>到站再核</strong><span>用高德、e充电或车辆App复核运营状态，不把单一桩位当唯一方案。</span></div>
+        <div><i data-lucide="radio-tower"></i><strong>两车同频</strong><span>前车报路况，后车报电量；任何一车低于30%即共同补能。</span></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="family">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">全家共同确认</span>
+          <h2>出发与每日清单</h2>
+        </div>
+        <button class="icon-text-button" id="reset-checklist" type="button"><i data-lucide="rotate-ccw"></i>重置</button>
+      </div>
+      <div class="checklist-progress"><span id="checklist-label">0 / 0</span><div><b id="checklist-bar"></b></div></div>
+      <div class="checklist-grid" id="checklist-grid"></div>
+    </section>
+
+    <section class="safety-section" id="safety">
+      <div>
+        <span class="eyebrow">高原与雨季</span>
+        <h2>全家安全底线</h2>
+      </div>
+      <ul>
+        <li><i data-lucide="heart-pulse"></i><span><strong>慢上慢走</strong>头痛、胸闷、恶心不硬撑；老人当天减少楼梯和长距离步行。</span></li>
+        <li><i data-lucide="cloud-lightning"></i><span><strong>雷雨不进沟</strong>扎尕那、郎木寺峡谷遇强降雨、雷电或官方预警立即取消。</span></li>
+        <li><i data-lucide="car-front"></i><span><strong>不赶夜路</strong>山路目标18:30前到店；首日临夏是正式备选，不是失败方案。</span></li>
+        <li><i data-lucide="phone-call"></i><span><strong>应急电话</strong>报警110 · 急救120 · 交警122 · 消防119；酒店前台存入两车群。</span></li>
+      </ul>
+    </section>
+
+    <section class="sources-section" aria-labelledby="sources-title">
+      <h2 id="sources-title">地图、天气与照片来源</h2>
+      <details>
+        <summary>查看来源与使用说明</summary>
+        <div class="source-columns">
+          <div>
+            <h3>路线与信息</h3>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap 贡献者（ODbL）</a>
+            <a href="https://project-osrm.org/" target="_blank" rel="noreferrer">OSRM 道路路径测算</a>
+            <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo 天气预报</a>
+            <a href="http://www.xiahe.gov.cn/" target="_blank" rel="noreferrer">夏河县人民政府</a>
+            <a href="http://www.xiahe.gov.cn/info/1166/41391.htm" target="_blank" rel="noreferrer">夏河县政府：甘加秘境</a>
+            <a href="https://mp.weixin.qq.com/s?__biz=MzA4MDk5NDgxMA%3D%3D&amp;mid=2655050504&amp;idx=1&amp;sn=a52825795b291e8b28c10dcc3585ce24" target="_blank" rel="noreferrer">甘南融媒：江迭公路（洛克之路）</a>
+            <a href="http://www.gnzrmzf.gov.cn/info/1022/1059.htm" target="_blank" rel="noreferrer">甘南州政府：米拉日巴佛阁</a>
+            <a href="https://culture.gansudaily.com.cn/system/2025/04/09/031165641.shtml" target="_blank" rel="noreferrer">甘肃日报：扎尕那</a>
+          </div>
+          <div id="photo-credits">
+            <h3>照片许可</h3>
+          </div>
+        </div>
+        <p>路线里程为OSRM按OpenStreetMap道路数据测算的近似值；导航、票价、开放时间、充电桩和天气均可能变化，出发当天以官方公告及车机实时信息为准。</p>
+      </details>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="手机导航">
+    <a href="#route"><i data-lucide="map"></i><span>路线</span></a>
+    <a href="#schedule"><i data-lucide="calendar-days"></i><span>日程</span></a>
+    <a href="#attractions"><i data-lucide="camera"></i><span>景点</span></a>
+    <a href="#charging"><i data-lucide="battery-charging"></i><span>充电</span></a>
+    <a href="#family"><i data-lucide="list-checks"></i><span>清单</span></a>
+  </nav>
+
+  <button class="mobile-readable" id="mobile-readable" type="button" aria-label="切换大字模式" title="切换大字模式"><i data-lucide="a-large-small"></i></button>
+
+  <dialog class="family-screen-dialog" id="family-screen-dialog">
+    <div class="family-screen-toolbar">
+      <div><span>甘南全家自驾</span><strong id="screen-counter">1 / 9</strong></div>
+      <div class="family-screen-actions">
+        <button type="button" id="screen-music" aria-label="播放背景音乐" aria-pressed="false"><i data-lucide="music-2"></i></button>
+        <button type="button" id="screen-guide" aria-label="开始自动解说" aria-pressed="false"><i data-lucide="audio-lines"></i></button>
+        <button type="button" id="screen-close" aria-label="关闭全家放映"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div class="family-slide" id="family-slide"></div>
+    <div class="family-screen-controls">
+      <button type="button" id="screen-prev" aria-label="上一页"><i data-lucide="chevron-left"></i><span>上一页</span></button>
+      <div class="screen-dots" id="screen-dots"></div>
+      <button type="button" id="screen-next" aria-label="下一页"><span>下一页</span><i data-lucide="chevron-right"></i></button>
+    </div>
+  </dialog>
+
+  <dialog class="photo-dialog" id="photo-dialog">
+    <button class="dialog-close" type="button" id="dialog-close" aria-label="关闭"><i data-lucide="x"></i></button>
+    <img id="dialog-image" alt="">
+    <div class="dialog-copy">
+      <span class="eyebrow" id="dialog-day"></span>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <div class="dialog-meta" id="dialog-meta"></div>
+      <div class="dialog-actions">
+        <button class="icon-text-button" id="dialog-narrate" type="button"><i data-lucide="volume-2"></i>听景点介绍</button>
+        <a class="primary-button" id="dialog-nav" target="_blank" rel="noreferrer"><i data-lucide="navigation"></i>打开高德位置</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="media-status" id="media-status" role="status" aria-live="polite"><span id="media-status-text"></span><button id="media-stop" type="button" aria-label="停止音频"><i data-lucide="square"></i></button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/leaflet.js"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="data/route-data.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
